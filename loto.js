@@ -4,6 +4,10 @@ function getRandomNumber(min, max) {
 
 function getSportlotoNumbers(count, min, max) {
     const drawnNumbers = [];
+    if (count > (max - min + 1)) {
+        alert("Кол-во чисел больше, чем диапазон значений!")
+        return -1;
+    }
     while (count > 0) {
         const currentNumber = getRandomNumber(min, max);
         if (!drawnNumbers.includes(currentNumber)) {
@@ -38,6 +42,9 @@ function formatStatistic(statistic) {
 
 function runSportloto() {
     const currentLottery = getSportlotoNumbers(5, 1, 36);
+    if (currentLottery === -1) {
+        return "Нет массива для подведения итогов!";
+    }
     const statMessage = `Выигрышные номера: ${currentLottery.join(", ")}\n` + formatStatistic(statistic(currentLottery));
     alert(statMessage);
     console.log(statMessage);
